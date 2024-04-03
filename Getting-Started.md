@@ -28,4 +28,5 @@ Then, click on **Run import**.
 At the bottom of the dialog, you can then see the progress of the import. Once it's complete, a corresponding message will pop up there. The import should only take a few minutes, depending on your hardware. Afterwards, the Neo4j database is ready for use.
 
 Note: The import has been tested with version 1.36 of the MMI PharmIndex. It should work fine with other versions, as long as the relevant file and column names have not changed.
+
 Another Note: Sometimes, the import fails during the creation of package nodes because the Neo4j drives exceeds its memory capacity. [This issue is known](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/issues/1), but is yet to be addressed.
