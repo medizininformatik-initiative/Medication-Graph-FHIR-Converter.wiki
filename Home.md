@@ -5,4 +5,4 @@ It currently comprises three core features:
 - Using the knowledge graph to create FHIR Medication, Substance, and Organization instances
 - Searching pharmaceutical products in the knowledge graph
 
-If you are trying to set up the tool locally, head over to "Getting started".
+If you are trying to set up the tool locally, head over to [Getting started](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Getting-Started).
