@@ -9,7 +9,7 @@ When ready, execute the Jarfile using the corresponding JRE, and ideally you'll 
 Here, you need to enter the Neo4j connection information for the database you want to use. When pressing **OK**, a connection attempt is made and only if it is successful, the program will redirect to the main menu. Otherwise, an error is displayed.
 
 > [!TIP]
-> You can pass the parameters *-dburi*, *-dbuser* and *-dbpassword* followed by their respective value to override the default values for these fields. If you supplied enough information for a successful connection, the connection dialog on startup is skipped automatically.
+> You can pass the parameters *-dburi*, *-dbuser* and *-dbpassword* followed by their respective value to override the default values for these fields. If you supply enough information for a successful connection, the connection dialog on startup is skipped automatically.
 
 The main menu looks like this:
 
