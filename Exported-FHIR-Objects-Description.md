@@ -8,10 +8,15 @@ The export routine generates three types of FHIR objects.
 
 For each type of object, a separate folder is generated into which the instances are written.
 
+The relations between generated objects are illustrated using an example below:
+
+![image](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/assets/28727778/f653aa02-e4ee-4c2b-a3bb-b1d59f191065)
+
 ## Multi-Drug Medications
 
 Typically, a *Medication* object contains information from both a product (*PRODUCT.CSV*), like the product name, and the corresponding drug (*ITEM.CSV*), like the route of administration.
 However, some medications feature multiple drugs. One example is a Prednisolon, given powder and solvent. In this case, the powder and the solvent are separate drugs from the MMI Pharmindex's view. In this case, one *Medication* object is generated for the product and additionally one *Medication* object per drug. In the given example, this results in three generated objects. The *Medication* object generated from the product, also sometimes referred to as *composite parent*, then references the objects generated from the drugs, called *composite children*, as its ingredients.
+This example is illustrated below:
 
 ![image](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/assets/28727778/ca9587bf-7bb3-4f96-8212-0c02c7eec204)
 
