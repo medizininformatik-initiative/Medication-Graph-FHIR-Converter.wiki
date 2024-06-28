@@ -1,6 +1,7 @@
 - ### **[Main Page](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki)**
 - ### **[Getting Started](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Getting-Started)**
     - ### **[Installing Neo4j](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Installing-Neo4j)**
+    - ### **[Downloading and Running the Application](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Running-the-Application)**
     - ### **[Connecting to the Neo4j Database](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Connecting-to-the-Neo4j-Database)**
     - ### **[Populating the Graph Database](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Populating-the-Database)**
     - ### **[Creating the FHIR Objects](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Creating-the-FHIR-Objects)**
