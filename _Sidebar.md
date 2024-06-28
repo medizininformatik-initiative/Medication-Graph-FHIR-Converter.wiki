@@ -1,4 +1,4 @@
 - ### **[Main Page](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/)**
-- ### **Secondary page**
-    - ### **Secondary page 1**
+- ### **Getting Started**
+    - ### **Installing Neo4j**
     - ### **Secondary page 2**
