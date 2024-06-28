@@ -1,4 +1,4 @@
-- ### *Main Page*
-- ### *Secondary page*
-    - ### *Secondary page 1*
-    - ### *Secondary page 2*
+- ### **[Main Page](/)**
+- ### **Secondary page**
+    - ### **Secondary page 1**
+    - ### **Secondary page 2**
