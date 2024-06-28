@@ -6,6 +6,7 @@
     - ### **[Populating the Graph Database](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Populating-the-Database)**
     - ### **[Creating the FHIR Objects](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Creating-the-FHIR-Objects)**
     - ### **[Searching Medications](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Searching-Medications)**
+- ### **[Exported FHIR Objects Description](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Exported-FHIR-Objects)
 - ### **[Troubleshooting](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Troubleshooting)**
     - ### **[Running the Application](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Troubleshooting-Application-does-not-start)**
     - ### **[Connecting to the Neo4j Database](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Troubleshooting-the-Neo4j-Connection)**
