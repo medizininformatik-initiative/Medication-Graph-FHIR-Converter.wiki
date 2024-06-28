@@ -3,6 +3,8 @@
 
 If you want to create **FHIR** *Medication*, *Substance* and *Organization* objects, you can use the button **Export to MMI CDS FHIR Instances** in the main menu to get to the corresponding dialog. There, you need to specify an output directory into which to write the generated objects.
 
+![image](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/assets/28727778/61bea568-9ca9-4c9c-a2f5-3133683c4250)
+
 Once you hit **Export**, the application queries the graph database and creates the FHIR objects. Note that creating the *Medication* objects takes by far the longest, as these encompass the largest number of objects.
 When the export is done, you should find 3 folders inside your selected output directory, one for each FHIR resource.
 
