@@ -1,0 +1,3 @@
+The troubleshooting guide provides solutions to typical problems that may arise while using the application. Use the sidebar to select the topic (below the Troubleshooting page) you are having problems with.
+
+If you are unable to find a solution to your problem, feel free to contact me ([markus.budeus@tum.de](mailto:markus.budeus@tum.de)) or [open an issue](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/issues/new).
