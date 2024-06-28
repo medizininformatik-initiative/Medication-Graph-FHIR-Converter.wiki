@@ -1,4 +1,4 @@
-- ### **[Main Page](/)**
+- ### **[Main Page](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/)**
 - ### **Secondary page**
     - ### **Secondary page 1**
     - ### **Secondary page 2**
