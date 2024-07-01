@@ -20,8 +20,8 @@ This example is illustrated below:
 
 ![image](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/assets/28727778/ca9587bf-7bb3-4f96-8212-0c02c7eec204)
 
-
 ## Filenames
+
 
 TODO
 
