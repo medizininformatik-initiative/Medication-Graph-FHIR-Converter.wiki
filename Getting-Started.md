@@ -1,5 +1,6 @@
 Here you can find information on how to get my tool up and running. This part comprises the following sections:
 
+| --------- | ---------- |
 | **[Installing Neo4j](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Installing-Neo4j)** | This section explains how to install a local Neo4j database, as you need a Neo4j instance to use this tool properly. |
 | **[Downloading and Running the Application](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Running-the-Application)** | This section explains how to download and start the tool. |
 | **[Connecting to the Neo4j Database](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Connecting-to-the-Neo4j-Database)** | This section explains how to connect the tool to your Neo4j database instance. |
