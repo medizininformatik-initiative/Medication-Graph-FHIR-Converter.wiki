@@ -9,4 +9,4 @@ Once you hit **Export**, the application queries the graph database and creates 
 When the export is done, you should find 3 folders inside your selected output directory, one for each FHIR resource.
 
 > [!NOTE]
-> More information on the generated files can be found [here](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Exported-FHIR-Objects).
+> More information on the generated files can be found [here](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Exported-FHIR-Objects-Description).
