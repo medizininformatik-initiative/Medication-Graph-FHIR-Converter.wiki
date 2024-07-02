@@ -31,8 +31,25 @@ TODO
 
 ## Contents
 
+Here, an overview is given about the information stored in each FHIR object (provided it's available in the MMI Pharmindex.)
+
 ### Medication
 
+Since medications can be simple objects (created from a product with only a single drug) as well as composite medications, the latter are described here. Simple medication objects contain the same data as a composite parent and composite child combined.
+
+Data found in composite parents:
+- The product name
+- A reference to the manufacturer of this product
+- All known PZNs of packages of this product as codes
+- All known ingredients including their strength and a reference to a corresponding *Medication* or *Substance* object
+- The ID of this product as found in the MMI Pharmindex
+
+Data found in composite children:
+- The dose form. If available, as EDQM Standard Term code, otherwise as given in the MMI Pharmindex
+- A reference to the manufacturer of this medication
+- All known ingredients including their strength and a reference to a corresponding *Substance* object
+
 ### Substance
+
 
 ### Organization
