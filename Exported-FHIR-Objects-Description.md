@@ -22,8 +22,45 @@ This example is illustrated below:
 
 ## Filenames
 
+### Medications
 
-TODO
+Generally speaking, the filename for a *Medication* looks like this:
+*"<mmiId>-<orgMmiId> <name>.json"*,
+where *mmiId* is the ID of the corresponding product in the MMI Pharmindex,
+*orgMmiId* is the ID of the products' manufacturer in the MMI Pharmindex and
+*name* is the name of the product in the MMI Pharmindex.
+
+Composite children are exempt from this rule, their filenames look as follows:
+*"<mmiId>-<orgMmiId>-<childNo>.json"*,
+where *childNo* is only used for composite children and is simply counting up and the other variables are like above.
+
+Examples are shown below:
+
+![image](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/assets/28727778/dc466ea3-85dd-4f2f-9f98-c633c5517ffb)
+![image](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/assets/28727778/ff54537a-c293-4c2f-9bfb-012da32aca78)
+![image](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/assets/28727778/5a7e9302-f7c2-4de6-94a6-ae93d3b98b8a)
+
+
+### Substances
+
+Generally speaking, the filename for a *Substance* looks like this:
+*"<mmiId> <name>.json"*,
+where *mmiId* is the ID of the corresponding molecule in the MMI Pharmindex and
+*name* is the name of the molecule in the MMI Pharmindex.
+
+Example:
+![image](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/assets/28727778/8d5ccdd5-0117-40d7-b001-90c00993dd00)
+
+### Organizations
+
+Generally speaking, the filename for an *Organization* looks like this:
+*"<mmiId> <name>.json"*,
+where *mmiId* is the ID of the corresponding organization in the MMI Pharmindex and
+*name* is the name of the organization in the MMI Pharmindex.
+
+Example:
+
+![image](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/assets/28727778/8be23f4e-37da-474f-9879-0a66aa4ef7b2)
 
 ## Identifiers
 
@@ -45,6 +82,7 @@ Data found in composite parents:
 - The ID of this product as found in the MMI Pharmindex
 
 Data found in composite children:
+- All known ATC codes of this drug
 - The dose form. If available, as EDQM Standard Term code, otherwise as given in the MMI Pharmindex
 - A reference to the manufacturer of this medication
 - All known ingredients including their strength and a reference to a corresponding *Substance* object
