@@ -49,6 +49,7 @@ where *mmiId* is the ID of the corresponding molecule in the MMI Pharmindex and
 *name* is the name of the molecule in the MMI Pharmindex.
 
 Example:
+
 ![image](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/assets/28727778/8d5ccdd5-0117-40d7-b001-90c00993dd00)
 
 ### Organizations
