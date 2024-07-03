@@ -50,15 +50,6 @@ If you encounter the error "No Neo4j Service is reachable at the given URI." in 
 For more extensive help, consult the [Neo4j installation guide](https://neo4j.com/docs/operations-manual/current/installation/) and ensure you have followed the steps described there. Below I describe the solution only for the most likely issue.
 
 Please select your OS:
-<details>
-  <summary>Windows</system>
-  
-  - Hit the Windows key on your keyboard, write "**services.msc**". This should suggest the Services app. Start the Services app *with administrator privileges*.
-  - Search for a service whose name starts with **Neo4j**.
-  - If no such service exists, your problem is different than the one to which I describe the solution here. Please refer to the Neo4j installation guide linked above.
-  - Right-click on the service and start it. Now, connecting should work fine.
-  - You can additionally right-click the service and open its preferences. There, set it to start automatically to avoid this problem in the future.
-</details>
 
 <details>
   <summary>Windows</summary>
