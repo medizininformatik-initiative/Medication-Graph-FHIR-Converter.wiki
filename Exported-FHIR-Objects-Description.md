@@ -79,7 +79,7 @@ As explained earlier, *Medication* objects contain references to *Organization*,
 
 ## Contents
 
-Here, an overview is given about the information stored in each FHIR object (provided it's available in the MMI Pharmindex.)
+Here, an overview is given about the information stored in each FHIR object (provided it's available in the MMI Pharmindex or any additionally used data source.)
 
 ### Medication
 
