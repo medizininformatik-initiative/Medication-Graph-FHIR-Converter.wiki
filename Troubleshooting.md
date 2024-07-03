@@ -54,8 +54,20 @@ If you encounter an issue while attempting to populate the graph database, the e
 | Cannot load from URL 'file:///amice_stoffbezeichnungen_utf8.csv' [...] | Please ensure the path you provided for the "AMIce Stoffbezeichnungen Rohdaten" file is correct. Furthermore, ensure it **does not** point to the *.zip*-file you can download from the Bfarm website! Rather, unpack the *.zip*-file and point to the *.csv*-file inside. |
 | Cannot load from URL 'file://mmi_pharmindex/[...] | Please ensure the Neo4j import directory you have selected is the correct one for your operating system. You can find more details in the [Neo4j Docs](https://neo4j.com/docs/operations-manual/current/configuration/file-locations#neo4j-import). |
 
-
 # Creating the FHIR Objects
+
+If an error occurs when attempting to create FHIR instances, look at the displayed error message for more information.
+![image](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/assets/28727778/e54459e1-b980-472f-be2e-6fa83dccaa42)
+
+
+| Error Message | Solution |
+| ------------- | -------- |
+| Could not perform discovery for database '[...]'. No routing server available. | Please go back to the connection settings dialog and verify your Neo4j connection details are correct. |
+| Failed to write output files. Ensure you have write permissions for the provided output path. | Ensure you have write permissions for the export output directory you specified. If necessary, run the program with administrator privileges. |
+
+If any other error message occurs, your graph database may be damaged. Try running the graph db population mechanism again.
+
+If the export is successful, but the generated directories are empty, the graph database probably contains no data. Try running the graph db population mechanism again.
 
 # Special problems
 
