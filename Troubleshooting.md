@@ -29,7 +29,7 @@ First off, look at the problem shown in the bottom left after you've clicked on 
 You may encounter one of the following errors:
 
 | Displayed Error | Solution |
-| --------------- | ---------------------------- |
+| --------------- | -------- |
 | The given connection URI is invalid! | The Connection URI given in the topmost text field is not recognized. It should look something like `neo4j://localhost:7687`. Check this text field for spelling errors. |
 | Authentication failed! | The username and/or password you provided for the Neo4j instance are incorrect. Recheck the username and password. |
 | No Neo4j Service is reachable at the given URI. | Ensure the given Connection URI is correct. If it is, look at the [Issues with the Neo4j Service](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Troubleshooting#issues-with-the-neo4j-service) section. |
@@ -43,7 +43,7 @@ If you encounter an issue while attempting to populate the graph database, the e
 
 
 | Error Message | Solution |
-| ------------- | -------- |
+| ------------- | --------------------------- |
 | A | A |
 
 # Creating the FHIR Objects
