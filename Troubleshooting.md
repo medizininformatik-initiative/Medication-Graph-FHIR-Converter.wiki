@@ -31,7 +31,9 @@ You may encounter one of the following errors:
 | Displayed Error | Solution |
 | --------------- | -------- |
 | The given connection URI is invalid! | The Connection URI given in the topmost text field is not recognized. It should look something like `neo4j://localhost:7687`. Check this text field for spelling errors. |
-| No Neo4j Service is reachable at the given URI. | Ensure the given Connection URI is correct. If it is, look at the [Issues with the Neo4j Service](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Troubleshooting#Issues-with-the-Neo4j-Service) |
+| Authentication failed! | The username and/or password you provided for the Neo4j instance are incorrect. Recheck the username and password. |
+| No Neo4j Service is reachable at the given URI. | Ensure the given Connection URI is correct. If it is, look at the [Issues with the Neo4j Service](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Troubleshooting#issues-with-the-neo4j-service) section. |
+| Connection test underway... | This should only be visible for a short time. If you can see this message for more than a few seconds, please check your internet connection is working. |
 
 # Populating the Graph Database
 
@@ -40,3 +42,52 @@ You may encounter one of the following errors:
 # Special problems
 
 ## Issues with the Neo4j Service
+
+If you encounter the error "No Neo4j Service is reachable at the given URI." in the connection dialog and have checked the Connection URI is correct, this section provides further options for identifying and solving the problem. Choose the section below based on whether you have installed Neo4j locally (as explained in the "Getting Started" section of the wiki) or are using a remote location.
+
+### Local Neo4j installation
+
+For more extensive help, consult the [Neo4j installation guide](https://neo4j.com/docs/operations-manual/current/installation/) and ensure you have followed the steps described there. Below I describe the solution only for the most likely issue.
+
+Please select your OS:
+<details>
+  <summary>Windows</system>
+  
+  - Hit the Windows key on your keyboard, write "**services.msc**". This should suggest the Services app. Start the Services app *with administrator privileges*.
+  - Search for a service whose name starts with **Neo4j**.
+  - If no such service exists, your problem is different than the one to which I describe the solution here. Please refer to the Neo4j installation guide linked above.
+  - Right-click on the service and start it. Now, connecting should work fine.
+  - You can additionally right-click the service and open its preferences. There, set it to start automatically to avoid this problem in the future.
+</details>
+
+<details>
+  <summary>Windows</system>
+  
+  - Hit the Windows key on your keyboard, write "**services.msc**". This should suggest the Services app. Start the Services app *with administrator privileges*.
+  - Search for a service whose name starts with **Neo4j**.
+  - If no such service exists, your problem is different than the one to which I describe the solution here. Please refer to the Neo4j installation guide linked above.
+  - Right-click on the service and start it. Now, connecting should work fine.
+  - You can additionally right-click the service and open its preferences. There, set it to start automatically to avoid this problem in the future.
+</details>
+
+
+<details>
+  <summary>Windows</system>
+  
+  - Run `systemctl start neo4j`. You're welcome.
+</details>
+
+<details>
+  <summary>Mac</system>
+
+  I have no idea how Mac works, sorry. Please refer to the Neo4j installation guide linked above.
+</details>
+
+### Remote Neo4j installation
+
+Ensure the Neo4j instance at the remote location is running.
+- In a cloud, this may mean starting the node.
+- If it's on a server you control, ensure the process is running there.
+- If it's on a server you do not control, please contact the responsible IT department
+
+If the service is running but you still cannot connect, it might be a firewall issue. Please contact your IT department.
