@@ -61,7 +61,7 @@ Please select your OS:
 </details>
 
 <details>
-  <summary>Windows</system>
+  <summary>Windows</summary>
   
   - Hit the Windows key on your keyboard, write "**services.msc**". This should suggest the Services app. Start the Services app *with administrator privileges*.
   - Search for a service whose name starts with **Neo4j**.
@@ -70,15 +70,14 @@ Please select your OS:
   - You can additionally right-click the service and open its preferences. There, set it to start automatically to avoid this problem in the future.
 </details>
 
-
 <details>
-  <summary>Windows</system>
+  <summary>Linux</summary>
   
   - Run `systemctl start neo4j`. You're welcome.
 </details>
 
 <details>
-  <summary>Mac</system>
+  <summary>Mac</summary>
 
   I have no idea how Mac works, sorry. Please refer to the Neo4j installation guide linked above.
 </details>
