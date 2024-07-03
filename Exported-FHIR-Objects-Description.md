@@ -63,9 +63,19 @@ Example:
 
 ![image](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/assets/28727778/8be23f4e-37da-474f-9879-0a66aa4ef7b2)
 
-## Identifiers
+## Identifiers and References
 
-## References
+Every generated object is assigned an identifier. For *Substance* and *Organization* objects, this identifier is the ID of the corresponding object in the MMI Pharmindex.
+
+For *Medication* objects, the identifier is the ID of the corresponding product in the MMI Pharmindex, followed by a dash and the ID of the manufacturer. Composite children identifiers additionally have a second dash, followed by a number which is counting up. These identifiers are
+the same identifiers which are used at the beginning of the objects' filenames.
+
+The reason why the manufacturer IDs are included is that there are some products present in the MMI Pharmindex which are linked to multiple manufacturers. In that case, a *Medication* object is generated for every manufacturer, with the difference between these objects being the assigned identifier and manufacturer reference.
+
+As explained earlier, *Medication* objects contain references to *Organization*, *Substance* or other *Medication* objects. However, since it is not possible to create these references using FHIR URLs as long as the objects are not loaded into a FHIR server, the temporary identifiers presented above are used as logical references.
+
+> [!NOTE]
+> All identifiers are marked as temporary in the FHIR instances. They are not meant for productive use, rather to resolve object references. It is advised that after the objects have been uploaded to a FHIR servers, all references are replaced with the newly-assigned FHIR URLs and the temporary identifiers removed.
 
 ## Contents
 
@@ -89,6 +99,7 @@ Data found in composite children:
 - All known ingredients including their strength and a reference to a corresponding *Substance* object
 
 ### Substance
+
 
 
 ### Organization
