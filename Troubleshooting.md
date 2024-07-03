@@ -64,13 +64,13 @@ Please select your OS:
 <details>
   <summary>Linux</summary>
   
-  - Run `systemctl start neo4j`. You're welcome.
+  - Run `systemctl start neo4j`.
 </details>
 
 <details>
   <summary>Mac</summary>
 
-  I have no idea how Mac works, sorry. Please refer to the Neo4j installation guide linked above.
+  - I have no idea how Mac works, sorry. Please refer to the Neo4j installation guide linked above.
 </details>
 
 ### Remote Neo4j installation
