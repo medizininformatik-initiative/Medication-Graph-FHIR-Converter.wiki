@@ -43,8 +43,14 @@ If you encounter an issue while attempting to populate the graph database, the e
 
 
 | Error Message | Solution |
-| ------------- | --------------------------- |
-| A | A |
+| ------------- | -------- |
+| The given directory with the MMI Pharmindex data does not exist! | Please ensure the path you provided to the MMI Pharmindex raw data is correct. |
+| The path given as MMI Pharmindex data directory does not point to a directory! | Please ensure the path you provided to the MMI Pharmindex raw data is correct. |
+| The given Neo4j import directory does not exist! | Please ensure the path your provided as Neo4j import directory is correct. |
+| The given Neo4j import directory is not a directory! | Please ensure the path your provided as Neo4j import directory is correct. |
+| Could not find the file [...] in the MMI Pharmindex data directory! | Please ensure the path your provided for the MMI Pharmindex points to the directory which directly contains the Pharmindex CSV files, including the one given in the error message. |
+| Failed to create subdirectory in Neo4j import directory. | Ensure you have write access to the folder you provided as Neo4j import directory. Re-run the application with administrator privileges if required. |
+
 
 # Creating the FHIR Objects
 
