@@ -14,7 +14,7 @@ At this point, you are ready to use the tool. You don't need to keep the Neo4j b
 
 You need a Java Runtime Environment Version 21 or later to run the application.
 Then, you can download the latest release [here](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/releases).
-Unpack the downloaded *.zip*-File and start the program by double-clicking the *.jar*-File inside. If Java is installed correctly, this will open the User interface. If the program does not start, refer to the [Troubleshooting Guide](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Troubleshooting-Application-does-not-start).
+Unpack the downloaded *.zip*-File and start the program by double-clicking the *.jar*-File inside. If Java is installed correctly, this will open the User interface. If the program does not start, refer to the [Troubleshooting Guide](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Troubleshooting#running-the-application).
 
 # Connecting to the Neo4j Database
 
@@ -29,7 +29,7 @@ Here, you need to enter the Neo4j connection information for the database you wa
 
 The program will locally save you connection data so you don't have to input it every time. This includes your password, unless you uncheck the *Save password* checkbox.
 
-If you have trouble connecting to the database, please refer to the [Troubleshooting Guide](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Troubleshooting-the-Neo4j-Connection)
+If you have trouble connecting to the database, please refer to the [Troubleshooting Guide](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Troubleshooting#connecting-to-the-neo4j-database)
 
 Once you are in the main menu, you have access to the remaining functions of the applications. The first thing to do is to set up the graph database this tool relies on, which is explained in the next section.
 
@@ -50,7 +50,7 @@ Providing this file adds additional CAS Registry Numbers and known synonyms of p
 When you are ready, click on **Run import**.
 At the bottom of the dialog, you can then see the progress of the import. The entire operation should take roughly one minute, but this heavily depends on the Neo4j instance you are using and the hardware involved. Once the import is complete, a corresponding message will pop up at the bottom of this dialog. At this point, the Neo4j database is ready for use.
 
-Refer to the [Troubleshooting Guide](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Troubleshooting-the-Database-Population) if any errors pop up while trying to import the data.
+Refer to the [Troubleshooting Guide](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Troubleshooting#populating-the-graph-database) if any errors pop up while trying to import the data.
 
 > [!NOTE]
 > The import has been tested with version 1.36 of the MMI Pharmindex. It should work fine with other versions, as long as the relevant file and column names have not changed.
