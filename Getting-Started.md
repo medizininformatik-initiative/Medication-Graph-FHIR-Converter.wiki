@@ -67,8 +67,7 @@ If you want to create **FHIR** *Medication*, *Substance* and *Organization* obje
 Once you hit **Export**, the application queries the graph database and creates the FHIR objects. Note that creating the *Medication* objects takes by far the longest, as these encompass the largest number of objects.
 When the export is done, you should find 3 folders inside your selected output directory, one for each FHIR resource.
 
-> [!NOTE]
-> More information on the generated files can be found [here](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Exported-FHIR-Objects-Description).
+More information on the generated files can be found [here](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Exported-FHIR-Objects-Description).
 
 # Searching Medications
 
