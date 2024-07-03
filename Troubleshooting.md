@@ -69,6 +69,13 @@ If any other error message occurs, your graph database may be damaged. Try runni
 
 If the export is successful, but the generated directories are empty, the graph database probably contains no data. Try running the graph db population mechanism again.
 
+# Searching Medications
+
+This section provides solutions for typical problems that occur when searching for medications.
+
+As of now, there is only one typical problem:
+If the search never produces any results, you may have forgotten to populate the graph database. Try running the graph db population mechanism again in that case.
+
 # Special problems
 
 ## Issues with the Neo4j Service
