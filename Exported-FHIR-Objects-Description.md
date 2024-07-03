@@ -100,6 +100,16 @@ Data found in composite children:
 
 ### Substance
 
-
+- The name of the substance as given in the MMI Pharmindex
+- All known RxNorm Concept Unique Identifiers (RXCUI) of this substance
+- All known CAS Registry Numbers of this substance
+- The Unique Ingredient Identifier (UNII) of this substance, if known
+- The Arzneistoffkatalog-Nummer (ASK) of this substance, if known
+- The substance's International Nonproprietary Name (INN), if known
 
 ### Organization
+
+- The organization's full name as given in the MMI Pharmindex
+- The organization's short name as given in the MMI Pharmindex, provided as alias, if known
+- All known addresses of the organization
+ 
