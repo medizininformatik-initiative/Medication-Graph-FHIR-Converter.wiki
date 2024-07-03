@@ -37,6 +37,15 @@ You may encounter one of the following errors:
 
 # Populating the Graph Database
 
+If you encounter an issue while attempting to populate the graph database, the error displayed on the UI will provide a general hint on what went wrong.
+
+![image](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/assets/28727778/38e7a408-5eae-45b6-9b83-1ca9e9c9f826)
+
+
+| Error Message | Solution |
+| ------------- | -------- |
+| A | A |
+
 # Creating the FHIR Objects
 
 # Special problems
