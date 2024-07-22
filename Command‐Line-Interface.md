@@ -34,7 +34,7 @@ The full usage is described below:
 java -jar medgraph.jar populate <path_to_mmi_pharmindex_files> <path_to_neo4j_import_dir> [path_to_amice_dataset]
 ```
 
-### Examples:
+### Examples
 
 Run the database population with stored connection data:
 ```bash
@@ -60,7 +60,7 @@ The full usage is described below:
 java -jar medgraph.jar export <export_base_path>
 ```
 
-### Examples:
+### Examples
 
 Run the FHIR export with stored connection data:
 ```bash
