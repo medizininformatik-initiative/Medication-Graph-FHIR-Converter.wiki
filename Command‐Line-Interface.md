@@ -20,7 +20,7 @@ The database connection options (-r, -u, -p, -pi) can only be used in conjunctio
 
 # Command-Line Tools
 
-In this section, the command-line utilities of the application are presented. Invoking any of them will cause the application to not start the GUI. In the usage examples below, the part `java -jar application.jar` (or whichever name you decided to assign to the Jarfile) at the beginning is omitted.
+In this section, the command-line utilities of the application are presented. Invoking any of them will cause the application to not start the GUI. In the usage examples below, it is assumed the program file is called `medgraph.jar` on your computer.
 
 ## Graph Database Population
 
@@ -30,19 +30,63 @@ Using the keyword **populate** as the first positional argument to the applicati
 > Populating the Graph Database causes the target Neo4j instance to be wiped and overwritten without warning.
 
 The full usage is described below:
-`populate <path_to_mmi_pharmindex_files> <path_to_neo4j_import_dir> [path_to_amice_dataset]`
+```bash
+java -jar medgraph.jar populate <path_to_mmi_pharmindex_files> <path_to_neo4j_import_dir> [path_to_amice_dataset]
+```
 
 ### Examples:
 
 Run the database population with stored connection data:
-`populate /home/john/mmi_pharmindex_data/ /var/lib/neo4j`
+```bash
+java -jar medgraph.jar populate /home/john/mmi_pharmindex_data/ /var/lib/neo4j
+```
 
 Run the database population with stored connection data and the optional AMIce Stoffbezeichnungen Rohdaten file:
-`populate /home/john/mmi_pharmindex_data/ /var/lib/neo4j /home/john/downloads.bezvo.csv`
+```bash
+java -jar medgraph.jar populate /home/john/mmi_pharmindex_data/ /var/lib/neo4j /home/john/Downloads/bezvo.csv
+```
 
 Run the database population with manually specified connection data, including password being read from system-in:
-`populate /home/john/mmi_pharmindex_data/ /var/lib/neo4j -r neo4j://localhost:7687 -u neo4j -pi`
+```bash
+java -jar medgraph.jar populate /home/john/mmi_pharmindex_data/ /var/lib/neo4j -r neo4j://localhost:7687 -u neo4j -pi
+```
 
 ## FHIR Export
 
+Using the keyword **export** as the first positional argument to the application will cause it to generate FHIR objects using the Neo4j graph database. This requires a functioning Neo4j database connection. In addition, you must supply the path to which to export.
+
+The full usage is described below:
+```bash
+java -jar medgraph.jar export <export_base_path>
+```
+
+### Examples:
+
+Run the FHIR export with stored connection data:
+```bash
+java -jar medgraph.jar export /home/john/export
+```
+
+Run the database population with manually specified connection data:
+```bash
+java -jar medgraph.jar export /home/john/export -r neo4j://localhost:7687 -u neo4j -p t0pS3cret
+```
+
 # Process Exit Codes
+Depending on the circumstances, the application may emit different process exit codes to indicate the outcome of whatever was attempted.
+The different exit codes are listed below. Note that these do not apply if the application is used normally via the GUI.
+
+| Exit Code | Meaning |
+| -- | -------------- |
+| 0  | The operation was executed successfully.
+| 1  | An unexpected internal error ocurred. 
+| 2  | [unused]
+| 3  | The specified command-line parameters could not be parsed successfully, for example because some were not recognized
+| 4  | The command-line utility was not invoked in the way dictated by the usage statement. You most likely supplied not enough or too many arguments. |
+| 5  | You supplied options which define parts of the database connection information, but not enough! Make sure to always supply a URI, user and password. |
+| 6  | The supplied (or locally stored) Neo4j connection URI is invalid. |
+| 7  | No Neo4j service is reachable under the supplied (or locally stored) connection URI. |
+| 8  | The authentication at the Neo4j service was not successful. Most likely the supplied (or locally stored) user and/or password is incorrect. |
+| 9  | You supplied an invalid file path. |
+| 10 | The application does not have read/write access to a required file or folder. |
+| 11 | An attempt to access persistent storage was unsuccessful. (E.g. because the persistent storage is full) |
