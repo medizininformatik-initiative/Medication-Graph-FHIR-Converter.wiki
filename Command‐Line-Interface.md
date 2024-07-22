@@ -27,7 +27,7 @@ In this section, the command-line utilities of the application are presented. In
 Using the keyword **populate** as the first positional argument to the application will cause it to run the graph database population mechanism. This requires a functioning Neo4j database connection.
 
 > [!WARNING]
-> Populating the Graph Database causes the target Neo4j instance to be wiped and overwritten without warning.
+> Populating the graph database causes the target Neo4j instance to be wiped and overwritten without warning.
 
 The full usage is described below:
 ```bash
