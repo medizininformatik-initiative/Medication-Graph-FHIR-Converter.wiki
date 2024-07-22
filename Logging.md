@@ -1,6 +1,6 @@
 # Logging
 
-By default, the application logs all messages at **INFO** level and above both to *sout* as well as *logs/* folder created in the working directory the application is running in.
+By default, the application logs all messages at **INFO** level and above both to *system-out* as well as *logs/* folder created in the working directory the application is running in.
 
 If you want to override the logging behavior, you can provide a custom Log4j2 XML configuration as command line parameter. To do so, add the command-line parameter `-Dlog4j2.configurationFile=path/to/yourconfig.xml` *before* the `-jar` parameter when invoking the program.
 
