@@ -12,7 +12,7 @@ This section covers general command-line options not tied to a specific program 
 | -r     | --database-uri      | Specifies the URI of the Neo4j database server to connect to                 | See information on database connection options below. |
 | -u     | --database-user     | Specifies the user to authenticate with at the Neo4j database                | See information on database connection options below. |
 | -p     | --database-password | Specifies the password to authenticate with at the Neo4j database            | See information on database connection options below. |
-| -pi    | --database-passin   | Reads the password to authenticate with at the Neo4j database from system-in | See information on database connection options below; overrides -p |
+| -pi    | --database-passin   | Reads the password to authenticate with at the Neo4j database from system-in | See information on database connection options below; overrides --database-password |
 
 #### Notes on Database Connection Options
 
