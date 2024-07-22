@@ -58,7 +58,7 @@ Refer to the [Troubleshooting Guide](/medizininformatik-initiative/Medication-Gr
 # Creating the FHIR Objects
 
 > [!IMPORTANT]
-> Creating FHIR Objects only works after you have populated the Neo4j database. Otherwise the export will not generate any files. How you can populate the database is explained [here](https://github.com/medizininformatik-initiative/Medication-Graph-FHIR-Converter/wiki/Populating-the-Database).
+> Creating FHIR Objects only works after you have populated the Neo4j database. Otherwise the export will not generate any files.
 
 If you want to create **FHIR** *Medication*, *Substance* and *Organization* objects, you can use the button **Export to MMI CDS FHIR Instances** in the main menu to get to the corresponding dialog. There, you need to specify an output directory into which to write the generated objects.
 
