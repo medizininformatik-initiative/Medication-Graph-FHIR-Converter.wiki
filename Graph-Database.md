@@ -43,8 +43,116 @@ For example, a drug might contain 5.56 mg of *Midazolam hydrochloride*, which eq
 
 And that's it! You now know the function of every node type used in the graph! For further details regarding every label, property and relation, consult the reference in the following section.
 
-# Labels and Properties Reference
+# Reference
+
+This section provides detailed information about the meaning of every node label, property and relationship.
+
+## Labels and Properties
+
+Because the labels assigned to a node affect the properties you can expect as well as their meaning, they are listed here in conjunction. This section is structured by the label names. For each label, the typical corresponding properties, their data types and meaning are described.
+
+### ASK
+This label indicates that this is a node holding an ASK ("Arzneistoffkatalog")-number.
+
+| Property | Type | Required | Meaning |
+| -------- | ---- | -------- | ------- |
+| code | string | ✅ | The "Arzneistoffkatalog"-number represented by this node. |
+
+### ATC
+This label indicates that this is a node holding an ATC (Anatomical-Therapeutical-Chemical) classification code.
+
+| Property | Type | Required | Meaning |
+| -------- | ---- | -------- | ------- |
+| code | string | ✅ | The ATC-code represented by this node. |
+| description | string | ✅ | The german(!) name of the therapeutic subgroup or pharmaceutical represented by this ATC code. |
+
+### Address
+A node carrying this label represents an address.
+
+| Property | Type | Required | Meaning |
+| -------- | ---- | -------- | ------- |
+| mmiId | int | ✅ | The id of the corresponding address entry in the MMI Pharmindex's *COMPANYADDRESS.CSV* file. |
+| street | string | ❌ | The name of the street the address points to.  |
+| streetNumber | string | ❌ | The street number the address points to. |
+| postalCode | string | ❌ | The postal code of the city the address points to. |
+| city | string | ❌ | The name of the city the address points to. |
+| country | string | ❌ | The name of the country the address points to. |
+| countryCode | string | ❌ | The country code as taken from the MMI Pharmindex (CATALOGID = 101). |
+
+### CAS
+This label indicates that this is a node holding a Chemical Abstracts Service (CAS) Registry Number.
+
+| Property | Type | Required | Meaning |
+| -------- | ---- | -------- | ------- |
+| code | string | ✅ | The CAS Registry Number represented by this node. |
+
+### Code
+This label indicates that this is a node holding any type of code belonging to a code system.
+
+| Property | Type | Required | Meaning |
+| -------- | ---- | -------- | ------- |
+| code | string | ✅ | The code represented by this node. |
+
+### CodingSystem
+This label indicates that this node represents a code system.
+
+| Property | Type | Required | Meaning |
+| -------- | ---- | -------- | ------- |
+| uri | string | ✅ | A uri pointing to the described code system, should be a canonical FHIR uri. |
+| name | string | ✅ | The name of the code system described by this node. |
+| date | string | ❌ | The date on which information about this code system (i.e. its known codes) was acquired. |
+| notice | string | ❌ |  |
+
+### Company
+Nodes carrying this label represent a drug company which produces pharmaceutical products.
+
+| Property | Type | Required | Meaning |
+| -------- | ---- | -------- | ------- |
+| mmiId | int | ✅ | The id of the corresponding address entry in the MMI Pharmindex's *COMPANY.CSV* file. |
+| name | string | ❌ | The full name of the company.  |
+| shortName | string | ❌ | The company name, abbreviated. |
+
+### DoseForm
+Nodes carrying this label represent a pharmaceutical dose form as can be found in the EDQM Standard Terms database.
+
+| Property | Type | Required | Meaning |
+| -------- | ---- | -------- | ------- |
+| code | int | ✅ | The code of this EDQM Standard Terms concept, prefixed with "PDF-" (e.g. "PDF-10108000") |
+| name | string | ✅ | The official, english name of the EDQM concept. |
+| german | string | ❌ | The german name of this EDQM concept. |
+| status | string | ✅ | The status of this EDQM concept. (I.e. "Current", "Deprecated", ...)  |
+| type | string | ✅ | Always has the value "Pharmaceutical dose form". |
+
+### Drug
+
+
+### EDQM
+Nodes carrying this label represent a dose form concept as can be found in the EDQM Standard Terms database.
+
+| Property | Type | Required | Meaning |
+| -------- | ---- | -------- | ------- |
+| code | int | ✅ | The code of this EDQM Standard Terms concept, prefixed with the shorthand of this concept type (e.g. "BDF-0059") |
+| name | string | ✅ | The official, english name of the EDQM concept. |
+| german | string | ❌ | The german name of this EDQM concept. |
+| status | string | ✅ | The status of this EDQM concept. (E.g. "Current", "Deprecated", ...)  |
+| type | string | ✅ | The type of this EDQM Standard Terms concept. (E.g. "Basic dose form") |
+
+### INN
+### Ingredient
+### MmiDoseForm
+### MmiIngredient
+### PZN
+### Package
+### Product
+### RXCUI
+### Substance
+### Synonyme
+### UCUM
+### UNII
+### Unit
 
 // TODO
 
-# Relations Reference
+## Relationships
+
+// TODO
