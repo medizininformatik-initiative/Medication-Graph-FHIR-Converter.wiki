@@ -39,7 +39,7 @@ Finally, a separate **Ingredient** node exists in the schema, whereas the origin
 This is because the latter are nodes that are created based on the *COMPOSITIONELEMENT.CSV* file from the MMI Pharmindex. However, in some cases, the MMI Pharmindex specifies the corresponding amount of a chemically active ingredient if the actual ingredient is a chemical derivative.
 For example, a drug might contain 5.56 mg of *Midazolam hydrochloride*, which equates 5 mg of *Midazolam*. In this case, the **MmiIngredient** are the 5.56mg of *Midazolam hydrochloride*, which has a relation **CORRESPONDS_TO** to a **Ingredient** node representing the 5 mg of pure *Midazolam*.
 
-And that's it. You now know the function of every node type used in the graph! For further details regarding every label, property and relation, consult the reference in the following section.
+And that's it! You now know the function of every node type used in the graph! For further details regarding every label, property and relation, consult the reference in the following section.
 
 # Labels and Properties Reference
 
