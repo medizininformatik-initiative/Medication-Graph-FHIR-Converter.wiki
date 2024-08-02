@@ -15,11 +15,16 @@ To understand the idea behind the central part of the graph database structure, 
 Pay special attention to the distinction between a **Product** and a **Drug**. A **Drug** is a single type of item found within a product which cannot easily be further separated. It can contain multiple ingredients, but without special equipment one can typically not separate these ingredients. On the other hand, a **Product** is a concept of something which a drug company produces and sells. Usually, a **Product** only has a single assigned *Drug*. But some products can have more than one *Drug* assigned to them. For example, a **Product** might contain a powder containing the active ingredient and a separate, special solvent in which the powder must be dissolved before being administered. In that case, the powder and the solvent would be separate **Drug** instances, as they are separate from one another in the product. Still, both have their own set of ingredients.
 Finally, a **Product** is not a *package*. As you will see later, multiple packages with can be assigned to a single **Product**. These packages might then contain different amounts of Tablets/Ampoules/etc.
 
-The image below presents the most important part of the graph database structure.
+With all of this in mind, we can now understand the central part of the actual graph database structure:
 
 ![Structure Core](https://github.com/user-attachments/assets/45866009-08e5-4932-82bd-f9c5433f6b2e)
 
+You can still see the labels **Product**, **Drug**, **Ingredient** and **Substance** as shown in the image above. Additionally, the units for the ingredient and drug amounts are their own nodes with a **Unit** label. In most cases, that node has an additional **UCUM** label and case-sensitive and case-insensitive UCUM codes representing that unit. However, for some units found in the MMI Pharmindex, I was unable to provide a mapping, in which case the UCUM codes are absent.
+
+Furthermore, a node exists for every dose form found in the MMI Pharmindex and the corresponding **Drug** nodes are connected to their respective dose form. Once again, where possible, I provided a mapping to a corresponding EDQM Standard Term, found as **DoseForm** node. However, in this case the nodes representing the MMI Pharmindex dose forms and those representing the EDQM Standard Terms are distinct, as opposed to the **Unit**/**UCUM** nodes. This is because some dose forms found in the MMI Pharmindex map to the same EDQM standard term, making it impractical to simply "annotate" these nodes in the same way as for the Unit nodes.
 
 ## Full Structure
+
+// TODO
 
 # Labels and Properties Reference
