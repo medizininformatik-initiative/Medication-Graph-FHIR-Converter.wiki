@@ -25,6 +25,24 @@ Furthermore, a node exists for every dose form found in the MMI Pharmindex and t
 
 ## Full Structure
 
-// TODO
+Ready to see the full structure now? Here you go:
+
+![Medicine Knowledge Graph Neo4j](https://github.com/user-attachments/assets/14d1ae56-5b29-4e35-bb32-40ee658ab6d0)
+
+If this overwhelms you at first, don't worry. Start by identifying the portion we looked at earlier. Continue once you found it, it shouldn't be difficult.
+Next, there are a lot of new, rose-colored nodes on the right, carrying the **Code** label. All of these constitute a code which describes something. In most cases, the described concept is connected via a **REFERENCES** relation. For example, a **Package** usually has an assigned **PZN** and **Substance**s have a Unique Ingredient Identifier (**UNII**), CAS Registry Number (**CAS**), International Nonproprietary Name (**INN**), Arzneistoffkatalognummer (**ASK**) and/or RxNorm Concept Unique Identifier (**RXCUI**). All codes are connected to a **CodingSystem**-node which provides meta information about that code system. That includes the name, an URI analogous to FHIR's *Coding.system* and a date of retrieval.
+
+Apart from that, the **Package** node is new and describes the different packages that exist for a given product. Next, **Company** and **Address** nodes describe the drug companies that produce the corresponding **Product**s. **Synonym**-Nodes contain a known name for another concept, like Substances and Products, but also EDQM Standard Terms Concepts. (For readability purposes, this is missing in the image above.)
+For example, a **Synonym** node could hold the name *ASS* and point to the **Substance** *Acetylsalicylic acid*.
+
+Finally, a separate **Ingredient** node exists in the schema, whereas the original one carries an additional **MmiIngredient** label.
+This is because the latter are nodes that are created based on the *COMPOSITIONELEMENT.CSV* file from the MMI Pharmindex. However, in some cases, the MMI Pharmindex specifies the corresponding amount of a chemically active ingredient if the actual ingredient is a chemical derivative.
+For example, a drug might contain 5.56 mg of *Midazolam hydrochloride*, which equates 5 mg of *Midazolam*. In this case, the **MmiIngredient** are the 5.56mg of *Midazolam hydrochloride*, which has a relation **CORRESPONDS_TO** to a **Ingredient** node representing the 5 mg of pure *Midazolam*.
+
+And that's it. You now know the function of every node type used in the graph! For further details regarding every label, property and relation, consult the reference in the following section.
 
 # Labels and Properties Reference
+
+// TODO
+
+# Relations Reference
