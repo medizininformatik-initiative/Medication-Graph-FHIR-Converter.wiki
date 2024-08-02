@@ -108,7 +108,7 @@ Nodes carrying this label represent a drug company which produces pharmaceutical
 
 | Property | Type | Required | Meaning |
 | -------- | ---- | -------- | ------- |
-| mmiId | int | ✅ | The id of the corresponding address entry in the MMI Pharmindex's *COMPANY.CSV* file. |
+| mmiId | int | ✅ | The id of the corresponding entry in the MMI Pharmindex's *COMPANY.CSV* file. |
 | name | string | ❌ | The full name of the company.  |
 | shortName | string | ❌ | The company name, abbreviated. |
 
@@ -124,7 +124,13 @@ Nodes carrying this label represent a pharmaceutical dose form as can be found i
 | type | string | ✅ | Always has the value "Pharmaceutical dose form". |
 
 ### Drug
+Nodes carrying this label represent a drug. See section "Core Components" on this page for more information on what constitutes a drug.
+On a more technical level, a **Drug** is simply an entry from the MMI Pharmindex's *ITEM.CSV* file.
 
+| Property | Type | Required | Meaning |
+| -------- | ---- | -------- | ------- |
+| mmiId | int | ✅ | The id of the corresponding entry in the MMI Pharmindex's *ITEM.CSV* file. |
+| amount | string | ❌ | The amount of this drug, as given in the *BASECOUNT* column of the *ITEM.CSV* file. |
 
 ### EDQM
 Nodes carrying this label represent a dose form concept as can be found in the EDQM Standard Terms database.
