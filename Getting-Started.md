@@ -45,7 +45,7 @@ Optionally, you can also provide the raw data file for the Bfarm's *AMIce Stoffb
 Providing this file adds additional CAS Registry Numbers and known synonyms of pharmaceutical substances to the database. This in turn allows the additional CAS codes to be present in the exported FHIR instances and gives the search algorithm the ability to find substances via the synonyms provided by this data source.
 
 > [!WARNING]
-> Running the import completely wipes the target database before commencing the write. Please make sure to use a separate database just for this tool to avoid interfering with other Neo4j database you may use.
+> Running the import completely wipes the target database before commencing the write. Please make sure to use a separate database just for this tool to avoid interfering with other Neo4j database instances you may use.
 
 When you are ready, click on **Run import**.
 At the bottom of the dialog, you can then see the progress of the import. The entire operation should take roughly one minute, but this heavily depends on the Neo4j instance you are using and the hardware involved. Once the import is complete, a corresponding message will pop up at the bottom of this dialog. At this point, the Neo4j database is ready for use.
