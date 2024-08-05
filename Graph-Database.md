@@ -241,7 +241,7 @@ This label indicates the node carries a Unified Code for Units of Measurement (U
 | ucumCs | string | ✅ | The case-sensitive UCUM code for the represented unit.  |
 | ucumCi | string | ✅ | The case-insensitive UCUM code for the represented unit. |
 | name | string | ✅ | The case-sensitive UCUM code for the represented unit. |
-| print | string ✅ | The way this unit is printed for human use. (For example, for the unit micrograms, *ucumCs* is "ug", but *print* is "μg". |
+| print | string | ✅ | The way this unit is printed for human use. (For example, for the unit micrograms, *ucumCs* is "ug", but *print* is "μg". |
 
 ### UNII
 This label is found on nodes representing a Unique Ingredient Identifier (UNII). They are extracted from the global substance registration system.
@@ -260,8 +260,11 @@ This label indicates the node carries a unit. They are generated from the MMI Ph
 | mmiCode | string | ✅ | The code for this unit, as given in the MMI Pharmindex. |
 | mmiName | string | ✅ | The name of this unit, as given in the MMI Pharmindex. |
 | name | string | ✅ | The name of this unit. If this is a **UCUM** node, then it's the case-sensitive UCUM code. Otherwise, this is the same as *mmiName*. |
-| print | string ✅ | The way this unit is printed for human use. If this is a **UCUM** node, then the print version from the UCUM code system is used. Otherwise, this is the same as *mmiName*. |
+| print | string | ✅ | The way this unit is printed for human use. If this is a **UCUM** node, then the print version from the UCUM code system is used. Otherwise, this is the same as *mmiName*. |
 
 ## Relationships
 
-// TODO
+This section lists the different relationships found in the graph database.
+
+| Name | From | To | Required | Multiplicity | Description |
+| BELONGS_TO | Code | CodingSystem | ✅ | 1:1 | This relationship points to the **CodingSystem** node of whatever code system the node from which the relation originates is carrying a code of. |
