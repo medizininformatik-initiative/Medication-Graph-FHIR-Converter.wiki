@@ -267,7 +267,7 @@ This label indicates the node carries a unit. They are generated from the MMI Ph
 This section lists the different relationships found in the graph database.
 
 | Name | From | To | Multiplicity | Description |
-| ---- | ---- | -- | ------------ | ----------- |
+| ---- | ---- | -- | ------------ | ------------------------------- |
 | BELONGS_TO | Code | CodingSystem | n -> 1 | This relationship points to the **CodingSystem** node of whatever code system the node from which the relation originates is carrying a code of. |
 | BELONGS_TO | Package | Product | n -> 1 | Indicates the product to which a specific package belongs. |
 | CONTAINS | Drug | Ingredient | n -> m | Indicates the drug contains the given ingredient. Please note that **Ingredient** nodes are sometimes used multiple times, if different drugs use the same ingredient with the same amount. |
