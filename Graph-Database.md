@@ -154,7 +154,7 @@ This label indicates that this node holds a international nonproprietary name of
 ### Ingredient
 A node carrying this label represents an ingredient, that is a combination of a substance and an amount. Note the amount is provided via a relation to a **Unit** node rather than a property.
 
-Also note that most nodes with this label additionally carry the [MmiIngredient](#mmiingredient)-label, so its additional properties are also present. Those that do not are ingredients which correspond to a ingredient found in the MMI Pharmindex. They are generated based on the MMI Pharmindex's *COMPOSITIONELEMENTEQUI.CSV* file.
+Also note that most nodes with this label additionally carry the [MmiIngredient](#mmiingredient)-label. Those that do not are ingredients which correspond to a ingredient found in the MMI Pharmindex. They are generated based on the MMI Pharmindex's *COMPOSITIONELEMENTEQUI.CSV* file.
 
 | Property | Type | Required | Meaning |
 | -------- | ---- | -------- | ------- |
@@ -176,19 +176,91 @@ A node carrying this label represents an ingredient as taken from the MMI Pharmi
 | Property | Type | Required | Meaning |
 | -------- | ---- | -------- | ------- |
 | mmiId | int | ✅ | The id of this element as taken from the *COMPOSITIONELEMENT.CSV* file. |
+| massFrom | string | ❌ | Usually the amount specified for this ingredient, with ',' being used as decimal separator. If the *massTo* property is present, specifies the lower bound of a range within which the actual amount should be. |
+| massTo | string | ❌ | Usually absent. If present, specifies the upper bound of a range within which the actual amount should be. Uses ',' as decimal separator. |
 | isActive | boolean | ✅ | Whether this is an active ingredient. This is true if the *MOLECULETYPECODE* column contains the value *A* for this ingredient. |
 
 ### PZN
-### Package
-### Product
-### RXCUI
-### Substance
-### Synonyme
-### UCUM
-### UNII
-### Unit
+This label indicates that this is a node holding a "Pharmazentralnummer" (PZN).
 
-// TODO
+| Property | Type | Required | Meaning |
+| -------- | ---- | -------- | ------- |
+| code | string | ✅ | The "Pharmazentralnummer" represented by this node. |
+
+### Package
+A node with this label represents a package. Pharmaceutical products represented by the **[Product](#product)**-node can be sold in packages of different sizes, each with their own PZN. Then, each of these packages is represented by a **Package** node. They are based on the *PACKAGE.CSV* file from the MMI Pharmindex.
+
+| Property | Type | Required | Meaning |
+| -------- | ---- | -------- | ------- |
+| mmiId | int | ✅ | The id of the package as given in the *PACKAGE.CSV* file. |
+| name | string | ❌ | The name of the package as taken from the *NAME* column. |
+| onMarketDate | date | ❌ | The date the package was put on the market, as taken from the *ONMARKETDATE* column. |
+| amountText | string | ❌ | A textual description of the amount of medications inside this package (e.g. "35 st"), as taken from the *AMOUNTTEXT* column. |
+| amount | string | ❌ | The amount of medications inside the package, as taken from the *AMOUNT* column. |
+| amountFactor1 | int | ❌ | The first multiplier of the amount of medications in the package, as taken from the *FACTOR1* column. |
+| amountFactor2 | int | ❌ | The second multiplier of the amount of medications in the package, as taken from the *FACTOR2* column. | 
+
+### Product
+This label indicates the corresponding node represents a product. That is, a pharmaceutical product produced and sold by a drug company.
+These nodes are generated from the MMI Pharmindex's *PRODUCT.CSV* file.
+
+| Property | Type | Required | Meaning |
+| -------- | ---- | -------- | ------- |
+| mmiId | int | ✅ | The id of the product, as taken from the *PRODUCT.CSV* file. |
+| name | string | ✅ | The name of the product, as taken from the *NAME_PLAIN* column. |
+
+### RXCUI
+This label is found on nodes representing a RxNorm Concept Unique Identifier (RXCUI). They are extracted from the global substance registration system.
+
+| Property | Type | Required | Meaning |
+| -------- | ---- | -------- | ------- |
+| code | string | ✅ | The RxNorm Concept Unique Identifier represented by this node. |
+
+### Substance
+This label is found on nodes representing a specific chemical substance, which may or may not be a pharmaceutical. These nodes are generated based on the MMI Pharmindex's *MOLECULE.CSV* file.
+
+| Property | Type | Required | Meaning |
+| -------- | ---- | -------- | ------- |
+| mmiId | int | ✅ | The id of the substance, as taken from the *MOLECULE.CSV* file. |
+| name | string | ✅ | The name of the substance, as taken from the *NAME_PLAIN* column. |
+
+### Synonym
+This label indicates the node carries a synonym - a known identifier for any other concept found in the graph database.
+
+| Property | Type | Required | Meaning |
+| -------- | ---- | -------- | ------- |
+| name | string | ✅ | The identifier held by this node. |
+
+### UCUM
+This label indicates the node carries a Unified Code for Units of Measurement (UCUM) code. Note that nodes with this label also carry the **[Unit](#unit)**-label.
+
+| Property | Type | Required | Meaning |
+| -------- | ---- | -------- | ------- |
+| mmiCode | string | ✅ | The code for this unit, as given in the MMI Pharmindex. |
+| mmiName | string | ✅ | The name of this unit, as given in the MMI Pharmindex. |
+| ucumCs | string | ✅ | The case-sensitive UCUM code for the represented unit.  |
+| ucumCi | string | ✅ | The case-insensitive UCUM code for the represented unit. |
+| name | string | ✅ | The case-sensitive UCUM code for the represented unit. |
+| print | string ✅ | The way this unit is printed for human use. (For example, for the unit micrograms, *ucumCs* is "ug", but *print* is "μg". |
+
+### UNII
+This label is found on nodes representing a Unique Ingredient Identifier (UNII). They are extracted from the global substance registration system.
+
+| Property | Type | Required | Meaning |
+| -------- | ---- | -------- | ------- |
+| code | string | ✅ | The Unique Ingredient Identifier represented by this node. |
+| gsrsUuid | string | ✅ | The UUID this substance has in the global substance registration system. | 
+| gsrsName | string | ✅ | The name of this substance as taken from the global substance registration system. |
+
+### Unit
+This label indicates the node carries a unit. They are generated from the MMI Pharmindex's *CATALOGENTRY.CSV* file (CATALOGID = 107).
+
+| Property | Type | Required | Meaning |
+| -------- | ---- | -------- | ------- |
+| mmiCode | string | ✅ | The code for this unit, as given in the MMI Pharmindex. |
+| mmiName | string | ✅ | The name of this unit, as given in the MMI Pharmindex. |
+| name | string | ✅ | The name of this unit. If this is a **UCUM** node, then it's the case-sensitive UCUM code. Otherwise, this is the same as *mmiName*. |
+| print | string ✅ | The way this unit is printed for human use. If this is a **UCUM** node, then the print version from the UCUM code system is used. Otherwise, this is the same as *mmiName*. |
 
 ## Relationships
 
