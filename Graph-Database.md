@@ -59,7 +59,7 @@ This label indicates that this is a node holding an ASK ("Arzneistoffkatalog")-n
 | code | string | ✅ | The "Arzneistoffkatalog"-number represented by this node. |
 
 ### ATC
-This label indicates that this is a node holding an ATC (Anatomical-Therapeutical-Chemical) classification code.
+This label indicates that this is a node holding an ATC (Anatomical-Therapeutical-Chemical) classification code. Note that this code may be anywhere in the hierarchy. For example, a node with the code "A" exists in the database.
 
 | Property | Type | Required | Meaning |
 | -------- | ---- | -------- | ------- |
@@ -267,28 +267,28 @@ This label indicates the node carries a unit. They are generated from the MMI Ph
 This section lists the different relationships found in the graph database.
 
 | Name | From | To | Multiplicity | Description |
-| ---- | ---- | -- | ------------ | ------------------------------- |
+| ---- | ---- | -- | ------------ | ----------- |
 | BELONGS_TO | Code | CodingSystem | n -> 1 | This relationship points to the **CodingSystem** node of whatever code system the node from which the relation originates is carrying a code of. |
 | BELONGS_TO | Package | Product | n -> 1 | Indicates the product to which a specific package belongs. |
 | CONTAINS | Drug | Ingredient | n -> m | Indicates the drug contains the given ingredient. Please note that **Ingredient** nodes are sometimes used multiple times, if different drugs use the same ingredient with the same amount. |
 | CONTAINS | Product | Drug | 1 -> n | Indicates which drugs are part of which product. |
 | CORRESPONDS_TO | MmiDoseForm | DoseForm | n -> 0..1 | Indicates which dose form from the EDQM Standard Terms matches the dose form from the MMI Pharmindex, if any. |
-| CORRESPONDS_TO | MmiIngredient | Ingredient | | |
-| HAS_ADDRESS | Company | Address | | |
-| HAS_CHARACTERISTIC | DoseForm | EDQM | | |
-| HAS_DOSE_FORM | Drug | MmiDoseForm | | |
-| HAS_PARENT | ATC | ATC | | |
-| HAS_SUCCESSOR | Package | Package | | |
-| HAS_UNIT | Drug | Unit | | |
-| HAS_UNIT | Ingredient | Unit | | |
-| IS_ORIGINALLY | Package | Package | | |
-| IS_SUBSTANCE | Ingredient | Substance | | |
-| MANUFACTURES | Company | Product | | |
-| MATCHES | Drug | ATC | | |
-| REFERENCES | ASK | Substance | | |
-| REFERENCES | CAS | Substance | | |
-| REFERENCES | INN | Substance | | |
-| REFERENCES | PZN | Package | | |
-| REFERENCES | RXCUI | Substance | | |
-| REFERENCES | Synonym | \* | | |
-| REFERENCES | UNII | Substance | | |
+| CORRESPONDS_TO | MmiIngredient | Ingredient | n -> 0..1 | Indicates that the **MmiIngredient** at hand is a chemical derivative of a pharmaceutically active substance and points to an ingredient representing that exact substance with the corresponding amount. For example, this relation might exist from an **MmiIngredient** representing 5.56 mg of midazolam hydrochloride to an **Ingredient** representing 5 mg of midazolam. |
+| HAS_ADDRESS | Company | Address | 1 -> n | Points from a **Company** to one of its known addresses. |
+| HAS_CHARACTERISTIC | DoseForm | EDQM | n -> m | Connects EDQM pharmaceutical dose forms to other EDQM Standard Terms characteristics, like their basic dose form, intended site or release characteristic.  |
+| HAS_DOSE_FORM | Drug | MmiDoseForm | n -> 0..1 | Connects a **Drug** with its corresponding dose form as given in the MMI Pharmindex. |
+| HAS_PARENT | ATC | ATC | n -> 0..1 | Points from an ATC code to the parent code. Only the root codes (those consisting of a single letter) have no parent. |
+| HAS_SUCCESSOR | Package | Package | n -> 0..1 | If there is a known successor for a specific package, this is indicated by this relation. This relation is generated using the *PZNSUCCESSOR* colum in the MMI Pharmindex's *PACKAGE.CSV* file. |
+| HAS_UNIT | Drug | Unit | n -> 0..1 | If there is a given amount for a drug and a unit is specified for that amount, this relation points to that specified unit. |
+| HAS_UNIT | Ingredient | Unit | n -> 0..1 | If there is a known amount for an ingredient and a unit is specified for that amount, this relation points to that specified unit. |
+| IS_ORIGINALLY | Package | Package | n -> 0..1 | If the package is an imported package, this relation points to the original package. This relation is generated using the *PZNORIGINAL* colum in the MMI Pharmindex's *PACKAGE.CSV* file.  |
+| IS_SUBSTANCE | Ingredient | Substance | n -> 1 | Indicates the substance which a given ingredient represents. |
+| MANUFACTURES | Company | Product | n -> m | Indicates which companies manufacture which products. |
+| MATCHES | Drug | ATC | n -> m | This relation points to all ATC codes which match a given drug. (Usually at most one ATC code per drug, but in some rare cases it's more than one.) |
+| REFERENCES | ASK | Substance | 0..1 -> 1..n | This relation points to the substance to which the ASK number held by the source node refers. |
+| REFERENCES | CAS | Substance | n -> 1..n | This relation points to the substance to which the CAS registry number held by the source node refers. There may be multiple known CAS codes for a single substance. This relation has a *primary* boolean property which is true if this CAS code is either specified as primary in the global substance registration system or in the "AMIce Stoffbezeichnungen Rohdaten" dataset (given it was provided when building the graph). |
+| REFERENCES | INN | Substance | 0..1 -> 1 | This relation points from an international nonproprietary name to the substance it refers to. |
+| REFERENCES | PZN | Package | 0..1 -> 1 | This relation points from a "Pharmazentralnummer" to the package it describes. |
+| REFERENCES | RXCUI | Substance | n -> 1..n | This relation points from an RxNorm concept unique identifier to the substance it refers to. It has a *primary* boolean property which is true exactly when this RXCUI is marked as *PRIMARY* for the given substance in the global substance registration system. |
+| REFERENCES | Synonym | \* | n -> 1..m | This relation points from a synonym, i.e. a known identifier, to the concept it refers to. |
+| REFERENCES | UNII | Substance | 0..1 -> 1..n | This relation points from an unique ingredient identifier to the substance it refers to. |
