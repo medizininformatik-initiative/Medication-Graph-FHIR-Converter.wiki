@@ -266,5 +266,29 @@ This label indicates the node carries a unit. They are generated from the MMI Ph
 
 This section lists the different relationships found in the graph database.
 
-| Name | From | To | Required | Multiplicity | Description |
-| BELONGS_TO | Code | CodingSystem | ✅ | 1:1 | This relationship points to the **CodingSystem** node of whatever code system the node from which the relation originates is carrying a code of. |
+| Name | From | To | Multiplicity | Description |
+| ---- | ---- | -- | ------------ | ----------- |
+| BELONGS_TO | Code | CodingSystem | n -> 1 | This relationship points to the **CodingSystem** node of whatever code system the node from which the relation originates is carrying a code of. |
+| BELONGS_TO | Package | Product | n -> 1 | Indicates the product to which a specific package belongs. |
+| CONTAINS | Drug | Ingredient | n -> m | Indicates the drug contains the given ingredient. Please note that **Ingredient** nodes are sometimes used multiple times, if different drugs use the same ingredient with the same amount. |
+| CONTAINS | Product | Drug | 1 -> n | Indicates which drugs are part of which product. |
+| CORRESPONDS_TO | MmiDoseForm | DoseForm | n -> 0..1 | Indicates which dose form from the EDQM Standard Terms matches the dose form from the MMI Pharmindex, if any. |
+| CORRESPONDS_TO | MmiIngredient | Ingredient | | |
+| HAS_ADDRESS | Company | Address | | |
+| HAS_CHARACTERISTIC | DoseForm | EDQM | | |
+| HAS_DOSE_FORM | Drug | MmiDoseForm | | |
+| HAS_PARENT | ATC | ATC | | |
+| HAS_SUCCESSOR | Package | Package | | |
+| HAS_UNIT | Drug | Unit | | |
+| HAS_UNIT | Ingredient | Unit | | |
+| IS_ORIGINALLY | Package | Package | | |
+| IS_SUBSTANCE | Ingredient | Substance | | |
+| MANUFACTURES | Company | Product | | |
+| MATCHES | Drug | ATC | | |
+| REFERENCES | ASK | Substance | | |
+| REFERENCES | CAS | Substance | | |
+| REFERENCES | INN | Substance | | |
+| REFERENCES | PZN | Package | | |
+| REFERENCES | RXCUI | Substance | | |
+| REFERENCES | Synonym | \* | | |
+| REFERENCES | UNII | Substance | | |
