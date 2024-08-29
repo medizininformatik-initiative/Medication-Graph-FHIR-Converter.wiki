@@ -241,7 +241,7 @@ This label indicates the node carries a Unified Code for Units of Measurement (U
 | ucumCs | string | ✅ | The case-sensitive UCUM code for the represented unit.  |
 | ucumCi | string | ✅ | The case-insensitive UCUM code for the represented unit. |
 | name | string | ✅ | The case-sensitive UCUM code for the represented unit. |
-| print | string | ✅ | The way this unit is printed for human use. (For example, for the unit micrograms, *ucumCs* is "ug", but *print* is "μg". |
+| print | string | ✅ | The way this unit is printed for human use. (For example, for the unit micrograms, *ucumCs* is "ug", but *print* is "μg".) |
 
 ### UNII
 This label is found on nodes representing a Unique Ingredient Identifier (UNII). They are extracted from the global substance registration system.
