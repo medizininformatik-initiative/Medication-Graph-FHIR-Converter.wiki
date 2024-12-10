@@ -273,7 +273,7 @@ This section lists the different relationships found in the graph database.
 | CONTAINS | Drug | Ingredient | n -> m | Indicates the drug contains the given ingredient. Please note that **Ingredient** nodes are sometimes used multiple times, if different drugs use the same ingredient with the same amount. |
 | CONTAINS | Product | Drug | 1 -> n | Indicates which drugs are part of which product. |
 | CORRESPONDS_TO | MmiDoseForm | DoseForm | n -> 0..1 | Indicates which dose form from the EDQM Standard Terms matches the dose form from the MMI Pharmindex, if any. |
-| CORRESPONDS_TO | MmiIngredient | Ingredient | n -> 0..1 | Indicates that the **MmiIngredient** at hand is a chemical derivative of a pharmaceutically active substance and points to an ingredient representing that exact substance with the corresponding amount. For example, this relation might exist from an **MmiIngredient** representing 5.56 mg of midazolam hydrochloride to an **Ingredient** representing 5 mg of midazolam. |
+| CORRESPONDS_TO | MmiIngredient | Ingredient | n -> 0..m | Indicates that the **MmiIngredient** at hand is a chemical derivative of a pharmaceutically active substance and points to an ingredient representing that exact substance with the corresponding amount. For example, this relation might exist from an **MmiIngredient** representing 5.56 mg of midazolam hydrochloride to an **Ingredient** representing 5 mg of midazolam. |
 | HAS_ADDRESS | Company | Address | 1 -> n | Points from a **Company** to one of its known addresses. |
 | HAS_CHARACTERISTIC | DoseForm | EDQM | n -> m | Connects EDQM pharmaceutical dose forms to other EDQM Standard Terms characteristics, like their basic dose form, intended site or release characteristic.  |
 | HAS_DOSE_FORM | Drug | MmiDoseForm | n -> 0..1 | Connects a **Drug** with its corresponding dose form as given in the MMI Pharmindex. |
@@ -281,7 +281,7 @@ This section lists the different relationships found in the graph database.
 | HAS_SUCCESSOR | Package | Package | n -> 0..1 | If there is a known successor for a specific package, this is indicated by this relation. This relation is generated using the *PZNSUCCESSOR* colum in the MMI Pharmindex's *PACKAGE.CSV* file. |
 | HAS_UNIT | Drug | Unit | n -> 0..1 | If there is a given amount for a drug and a unit is specified for that amount, this relation points to that specified unit. |
 | HAS_UNIT | Ingredient | Unit | n -> 0..1 | If there is a known amount for an ingredient and a unit is specified for that amount, this relation points to that specified unit. |
-| IS_ORIGINALLY | Package | Package | n -> 0..1 | If the package is an imported package, this relation points to the original package. This relation is generated using the *PZNORIGINAL* colum in the MMI Pharmindex's *PACKAGE.CSV* file.  |
+| IS_ORIGINALLY | Package | Package | n -> 0..1 | If the package is an imported package, this relation points to the original package. This relation is generated using the *PZNORIGINAL* column in the MMI Pharmindex's *PACKAGE.CSV* file.  |
 | IS_SUBSTANCE | Ingredient | Substance | n -> 1 | Indicates the substance which a given ingredient represents. |
 | MANUFACTURES | Company | Product | n -> m | Indicates which companies manufacture which products. |
 | MATCHES | Drug | ATC | n -> m | This relation points to all ATC codes which match a given drug. (Usually at most one ATC code per drug, but in some rare cases it's more than one.) |
