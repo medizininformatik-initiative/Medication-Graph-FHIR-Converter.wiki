@@ -19,6 +19,7 @@ Ensure you have a Java Runtime Environment (version 21 or higher) installed. If 
 ### When attempting to open the *.jar*-file, nothing happens.
 
 This likely means the program immediately crashes on startup. Ensure the Java version installed on your machine is Java 21 or higher.
+Another possible cause is that the jarfile is incompatible with your operating system. This is sadly caused by the used UI framework and a better solution is currently being searched for. See the [respective issue](/medizininformatik-initiative/Medication-Graph-FHIR-Converter/issues/29).
 
 # Connecting to the Neo4j Database
 If you are able to start the program, but cannot set up a database connection in the corresponding dialog, this section provides some guidance.
