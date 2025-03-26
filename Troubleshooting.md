@@ -53,7 +53,7 @@ If you encounter an issue while attempting to populate the graph database, the e
 | Could not perform discovery for database '[...]'. No routing server available. | Please go back to the connection settings dialog and verify your Neo4j connection details are correct. |
 | Cannot load from URL 'file:///amice_stoffbezeichnungen_utf8.csv' [...] | Please ensure the path you provided for the "AMIce Stoffbezeichnungen Rohdaten" file is correct. Furthermore, ensure it **does not** point to the *.zip*-file you can download from the BfArM website! Rather, unpack the *.zip*-file and point to the *.csv*-file inside. |
 | Cannot load from URL 'file://mmi_pharmindex/[...] | Please ensure the Neo4j import directory you have selected is the correct one for your operating system. You can find more details in the [Neo4j Docs](https://neo4j.com/docs/operations-manual/current/configuration/file-locations#neo4j-import). |
-| The allocation of an extra 2.0 MiB would use more than the limit [...] | You need to increase the amount of memory available to Neo4j. More details are given [here](#neo4j-queries-are-running-out-of-memory). |
+| The allocation of an extra 2.0 MiB would use more than the limit [...] | You need to increase the amount of memory available to Neo4j. See the section [Neo4j queries are running out of memory](#neo4j-queries-are-running-out-of-memory). |
 
 # Creating the FHIR Objects
 
@@ -121,3 +121,13 @@ Ensure the Neo4j instance at the remote location is running.
 If the service is running but you still cannot connect, it might be a firewall issue. Please contact your IT department.
 
 ## Neo4j queries are running out of memory
+
+If Neo4j exceeds its memory thresholds while executing queries, you can allocate more memory to it. For this, locate the *neo4j.conf* configuration file. It's location depends on the operating system Neo4j is installed on, but can be looked up [here]( https://neo4j.com/docs/operations-manual/current/configuration/file-locations/#neo4j-config).
+
+By default, Neo4j uses 70% of the available heap space as transaction memory limit. 3GB of heap space should be sufficient for all operations of this application.
+To set the heap space limit, locate and update the following properties:
+```properties
+server.memory.heap.initial_size=3000m
+server.memory.heap.max_size=3000m
+```
+Optionally, you can additionally set the memory limit for transactions using `dbms.memory.transaction.total.max`.
