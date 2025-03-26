@@ -53,6 +53,7 @@ If you encounter an issue while attempting to populate the graph database, the e
 | Could not perform discovery for database '[...]'. No routing server available. | Please go back to the connection settings dialog and verify your Neo4j connection details are correct. |
 | Cannot load from URL 'file:///amice_stoffbezeichnungen_utf8.csv' [...] | Please ensure the path you provided for the "AMIce Stoffbezeichnungen Rohdaten" file is correct. Furthermore, ensure it **does not** point to the *.zip*-file you can download from the BfArM website! Rather, unpack the *.zip*-file and point to the *.csv*-file inside. |
 | Cannot load from URL 'file://mmi_pharmindex/[...] | Please ensure the Neo4j import directory you have selected is the correct one for your operating system. You can find more details in the [Neo4j Docs](https://neo4j.com/docs/operations-manual/current/configuration/file-locations#neo4j-import). |
+| The allocation of an extra 2.0 MiB would use more than the limit [...] | You need to increase the amount of memory available to Neo4j. More details are given [here](#neo4j-queries-are-running-out-of-memory). |
 
 # Creating the FHIR Objects
 
@@ -118,3 +119,5 @@ Ensure the Neo4j instance at the remote location is running.
 - If it's on a server you do not control, please contact the responsible IT department
 
 If the service is running but you still cannot connect, it might be a firewall issue. Please contact your IT department.
+
+## Neo4j queries are running out of memory
