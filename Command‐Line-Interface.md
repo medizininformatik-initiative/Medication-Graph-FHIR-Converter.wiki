@@ -53,23 +53,56 @@ java -jar medgraph.jar populate /home/john/mmi_pharmindex_data/ /var/lib/neo4j -
 
 ## FHIR Export
 
-Using the keyword **export** as the first positional argument to the application will cause it to generate FHIR objects using the Neo4j graph database. This requires a functioning Neo4j database connection. In addition, you must supply the path to which to export.
+Using the keyword **export-json** or **export-fhir** as the first positional argument to the application will cause it to generate FHIR objects using the Neo4j graph database. This requires a functioning Neo4j database connection.
+Depending on the argument used, you export either to JSON files or to a FHIR server.
+
+### To FHIR Server
+
+When exporting to JSON files, you must provide the FHIR server base URL and authentication information (if required).
+
+The full usage is as follows:
+```bash
+java -jar medgraph.jar export-fhir <url> [-b user:password] [-t token]
+```
+
+If the `-b` option is supplied, the client authenticates via HTTP Basic Auth, using the provided username and password. The username may not contain a colon, as the colon is used for separation. The password can contain colons.
+
+If the `-t` option is supplied, the client authenticates by supplying the given token as bearer token.
+
+If neither option is used, the client attempts to access the FHIR server without authentication.
+`-t` and `-b` cannot be used together.
+
+### To Files
+
+When exporting to JSON files, you only need to provide the path to which to export.
 
 The full usage is described below:
 ```bash
-java -jar medgraph.jar export <export_base_path>
+java -jar medgraph.jar export-json <export_base_path>
 ```
 
 ### Examples
 
-Run the FHIR export with stored connection data:
+Upload to a FHIR server under `http://localhost:8080/fhir` without authentication and with stored Neo4j connection data:
 ```bash
-java -jar medgraph.jar export /home/john/export
+java -jar medgraph.jar export-fhir http://localhost:8080/fhir
 ```
 
-Run the database population with manually specified connection data:
+
+Upload to a FHIR server under `https://diz.tum.de:800/fhir` using HTTP Basic Auth with manual Neo4j connection data:
 ```bash
-java -jar medgraph.jar export /home/john/export -r neo4j://localhost:7687 -u neo4j -p t0pS3cret
+java -jar medgraph.jar export-fhir https://diz.tum.de:800/fhir -b admin:3f887ac266b1 -r neo4j://localhost:7687 -u neo4j -p neo4jPass
+```
+
+
+Export to JSON files under `/home/john/export` with stored connection data:
+```bash
+java -jar medgraph.jar export-json /home/john/export
+```
+
+Export to JSON files under `/home/john/export` with manually specified connection data:
+```bash
+java -jar medgraph.jar export-json /home/john/export -r neo4j://localhost:7687 -u neo4j -p t0pS3cret
 ```
 
 # Process Exit Codes
