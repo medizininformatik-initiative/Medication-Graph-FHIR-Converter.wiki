@@ -156,12 +156,14 @@ This label indicates that this node holds a international nonproprietary name of
 ### Ingredient
 A node carrying this label represents an ingredient, that is a combination of a substance and an amount. Note the amount is provided via a relation to a **Unit** node rather than a property.
 
-Also note that most nodes with this label additionally carry the [MmiIngredient](#mmiingredient)-label. Those that do not are ingredients which correspond to a ingredient found in the MMI Pharmindex. They are generated based on the MMI Pharmindex's *COMPOSITIONELEMENTEQUI.CSV* file.
+Also note that most nodes with this label additionally carry the [MmiIngredient](#mmiingredient)-label.
+Those that do not are ingredients which correspond to a ingredient found in the MMI Pharmindex. They are generated based on the MMI Pharmindex's *COMPOSITIONELEMENTEQUI.CSV* file and based on ingredients in *COMPOSITIONELEMENT.CSV* which have the ingredient role **R** (**CORRESPONDING**).
 
 | Property | Type | Required | Meaning |
 | -------- | ---- | -------- | ------- |
 | massFrom | string | ❌ | Usually the amount specified for this ingredient, with ',' being used as decimal separator. If the *massTo* property is present, specifies the lower bound of a range within which the actual amount should be. |
 | massTo | string | ❌ | Usually absent. If present, specifies the upper bound of a range within which the actual amount should be. Uses ',' as decimal separator. |
+| source | string | ❌ | Present for ingredients which are built via correspondence. Can be 'COMPOSITIONELEMENT' or 'COMPOSITIONELEMENTEQUI' |
 
 ### MmiDoseForm
 Represents a dose form as given in the MMI Pharmindex (*CATALOGENTRY.CSV*, *CATLAOGID* = 104).
